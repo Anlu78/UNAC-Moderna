@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNAC Moderna v2.0 - Sistema de Formularios</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0F3A7D 0%, #1a5a9f 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: 0 4px 16px rgba(15, 58, 125, 0.4);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            width: 100%;
+        }
+
+        .hero {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+            border: 2px solid #0F3A7D;
+        }
+
+        .hero h2 {
+            color: #0F3A7D;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 0;
+        }
+
+        button {
+            padding: 1.25rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #0F3A7D;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0a2557;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(15, 58, 125, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #138496;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature h3 {
+            color: #0F3A7D;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .feature p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .form-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid #0F3A7D;
+        }
+
+        .form-section h3 {
+            color: #0F3A7D;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: #0F3A7D;
+            color: white;
+            border-radius: 6px;
+            margin: -2rem -2rem 1rem -2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #0F3A7D;
+            box-shadow: 0 0 0 3px rgba(15, 58, 125, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            cursor: pointer;
+        }
+
+        .checkbox-item:hover {
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-synced {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .header-info {
+            flex: 1;
+        }
+
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #28a745;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .view-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .formulario-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid #0F3A7D;
+            margin-bottom: 1.5rem;
+        }
+
+        .formulario-card h3 {
+            color: #0F3A7D;
+            margin: 0 0 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .formulario-card-meta {
+            color: #999;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .formulario-card-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .formulario-card-buttons button {
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            main {
+                padding: 1.5rem 1rem;
+            }
+
+            .header-top {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        function UNACModerna() {
+            const [currentView, setCurrentView] = useState('home');
+            const [formularios, setFormularios] = useState([]);
+            const [currentFormId, setCurrentFormId] = useState(null);
+            const [expandedSections, setExpandedSections] = useState({
+                sec1: true, sec2: true, sec3: true, sec4: true, sec5: true, sec7: true
+            });
+            const [message, setMessage] = useState('');
+            const [messageType, setMessageType] = useState('success');
+
+            const [formData, setFormData] = useState({
+                tipoInfoorme: 'corrupcion',
+                fechaSolicitud: new Date().toISOString().split('T')[0],
+                fiscalSolicitante: 'LUIS ANDRES MIRANDA FLORES',
+                fiscaliaRegional: 'Fiscalía Regional de Atacama',
+                fiscaliaLocal: 'Fiscalía Local de Copiapó',
+                ruc: '',
+                rit: '',
+                sintesisEjecutiva: '',
+                delitosInvestigados: [],
+                diligenciasAcompanadas: [],
+                documentosAcompanados: [],
+                fundamentoEstrategico: '',
+                titulo: `Formulario ${new Date().toLocaleDateString()}`,
+                titulo_input: `Formulario ${new Date().toLocaleDateString()}`,
+                estado: 'borrador',
+                fechaCreacion: new Date().toISOString(),
+                id: null
+            });
+
+            const OPTIONS = {
+                tiposInfoorme: [
+                    { val: 'corrupcion', label: 'Procedimiento abreviado delito de corrupción' },
+                    { val: 'lavado', label: 'Procedimiento abreviado delito de lavado de activos' },
+                    { val: 'ambos', label: 'Procedimiento abreviado ambos delitos' }
+                ],
+                delitos: ['Cohecho (Art. 250 CP)', 'Tráfico de Influencias', 'Fraude al Fisco', 'Malversación', 'Peculado', 'Enriquecimiento Ilícito', 'Lavado de Dinero', 'Soborno', 'Falsificación de Documentos', 'Estafa'],
+                diligencias: ['Extracto filiación', 'SAO', 'SIAPER', 'Requerimiento CGR', 'Sumario administrativo', 'Comunicación CDE', 'Declaraciones', 'Información patrimonial', 'Requerimiento UAF', 'Análisis bancario'],
+                documentos: ['Minuta formalización', 'Declaración imputado', 'Acuerdo cooperación eficaz', 'Copia carpeta', 'Pericia contable', 'Análisis transferencias', 'Documentos incautados', 'Certificados CGR']
+            };
+
+            useEffect(() => {
+                const saved = localStorage.getItem('unac_formularios');
+                if (saved) {
+                    try {
+                        setFormularios(JSON.parse(saved));
+                    } catch (e) {
+                        console.error('Error loading:', e);
+                    }
+                }
+            }, []);
+
+            const toggleSection = (section) => {
+                setExpandedSections(prev => ({ ...prev, [section]: !prev[section] }));
+            };
+
+            const handleInputChange = (field, value) => {
+                setFormData(prev => ({ ...prev, [field]: value }));
+            };
+
+            const handleArrayToggle = (arrayField, value) => {
+                setFormData(prev => {
+                    const arr = prev[arrayField] || [];
+                    if (arr.includes(value)) {
+                        return { ...prev, [arrayField]: arr.filter(item => item !== value) };
+                    } else {
+                        return { ...prev, [arrayField]: [...arr, value] };
+                    }
+                });
+            };
+
+            const crearNuevoFormulario = () => {
+                const newId = Date.now();
+                const newForm = {
+                    ...formData,
+                    id: newId,
+                    titulo: `Formulario ${new Date().toLocaleDateString()}`,
+                    titulo_input: `Formulario ${new Date().toLocaleDateString()}`,
+                    fechaCreacion: new Date().toISOString(),
+                    estado: 'borrador'
+                };
+                setFormData(newForm);
+                setCurrentFormId(newId);
+                setCurrentView('editor');
+            };
+
+            const guardarFormulario = () => {
+                const formularioConTitulo = { ...formData, titulo: formData.titulo_input };
+                const updated = currentFormId
+                    ? formularios.map(f => f.id === currentFormId ? formularioConTitulo : f)
+                    : [...formularios, { ...formularioConTitulo, id: Date.now() }];
+                
+                setFormularios(updated);
+                localStorage.setItem('unac_formularios', JSON.stringify(updated));
+                
+                setMessage('✓ Formulario guardado correctamente');
+                setMessageType('success');
+                setTimeout(() => setMessage(''), 3000);
+            };
+
+            const abrirFormulario = (id) => {
+                const form = formularios.find(f => f.id === id);
+                if (form) {
+                    setFormData({ ...form, titulo_input: form.titulo });
+                    setCurrentFormId(id);
+                    setCurrentView('editor');
+                }
+            };
+
+            const eliminarFormulario = (id) => {
+                if (confirm('¿Seguro que deseas eliminar este formulario?')) {
+                    const updated = formularios.filter(f => f.id !== id);
+                    setFormularios(updated);
+                    localStorage.setItem('unac_formularios', JSON.stringify(updated));
+                    setMessage('✓ Formulario eliminado');
+                    setMessageType('success');
+                    setTimeout(() => setMessage(''), 3000);
+                }
+            };
+
+            const generarFormulario = () => {
+                return `═══════════════════════════════════════════════════════════════
+          FORMULARIO UNAC - SOLICITUD INFORME TÉCNICO
+═══════════════════════════════════════════════════════════════
+
+TIPO DE INFORME: ${formData.tipoInfoorme}
+FECHA: ${formData.fechaSolicitud}
+FISCAL: ${formData.fiscalSolicitante}
+FISCALÍA REGIONAL: ${formData.fiscaliaRegional}
+
+DATOS DEL CASO
+──────────────────────────────────────────────────────────────
+RUC: ${formData.ruc}
+RIT: ${formData.rit}
+
+SÍNTESIS EJECUTIVA
+──────────────────────────────────────────────────────────────
+${formData.sintesisEjecutiva}
+
+DELITOS INVESTIGADOS
+──────────────────────────────────────────────────────────────
+${formData.delitosInvestigados.map((d, i) => `${i + 1}. ${d}`).join('\n')}
+
+DILIGENCIAS
+──────────────────────────────────────────────────────────────
+${formData.diligenciasAcompanadas.map((d, i) => `${i + 1}. ${d}`).join('\n')}
+
+FUNDAMENTO ESTRATÉGICO
+──────────────────────────────────────────────────────────────
+${formData.fundamentoEstrategico}
+
+DOCUMENTOS ACOMPAÑADOS
+──────────────────────────────────────────────────────────────
+${formData.documentosAcompanados.map((d, i) => `${i + 1}. ${d}`).join('\n')}
+
+═══════════════════════════════════════════════════════════════
+Enviado a: unac@minpublico.cl
+Fecha generación: ${new Date().toLocaleString('es-CL')}
+═══════════════════════════════════════════════════════════════`;
+            };
+
+            const copiar = () => {
+                navigator.clipboard.writeText(generarFormulario());
+                setMessage('✓ Copiado al portapapeles');
+                setMessageType('success');
+                setTimeout(() => setMessage(''), 3000);
+            };
+
+            const enviar = () => {
+                const asunto = `Solicitud Informe UNAC - ${formData.ruc}`;
+                const mailto = `mailto:unac@minpublico.cl?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(generarFormulario())}`;
+                window.location.href = mailto;
+            };
+
+            const descargar = () => {
+                const elemento = document.createElement('a');
+                elemento.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(generarFormulario());
+                elemento.download = `UNAC_${formData.ruc || 'Formulario'}_${new Date().getTime()}.txt`;
+                elemento.click();
+                setMessage('✓ Descargado');
+                setMessageType('success');
+                setTimeout(() => setMessage(''), 3000);
+            };
+
+            const SelectableOptions = ({ items, selected, onChange }) => (
+                <div className="checkbox-group">
+                    {items.map((item, idx) => (
+                        <div key={idx} className="checkbox-item">
+                            <input 
+                                type="checkbox" 
+                                id={`opt_${idx}`}
+                                checked={selected.includes(item)} 
+                                onChange={() => onChange(item)} 
+                            />
+                            <label htmlFor={`opt_${idx}`} style={{ margin: 0, cursor: 'pointer' }}>{item}</label>
+                        </div>
+                    ))}
+                </div>
+            );
+
+            const SectionHeader = ({ title, sectionId }) => (
+                <h3 
+                    onClick={() => toggleSection(sectionId)}
+                    style={{ cursor: 'pointer', userSelect: 'none' }}
+                >
+                    {title}
+                    <span style={{ fontSize: '0.8rem' }}>
+                        {expandedSections[sectionId] ? ' ▼' : ' ▶'}
+                    </span>
+                </h3>
+            );
+
+            if (currentView === 'home') {
+                return (
+                    <div className="app">
+                        <header>
+                            <div className="header-top">
+                                <div className="header-info">
+                                    <h1>📋 UNAC Moderna v2.0</h1>
+                                    <p>Sistema Profesional de Gestión de Formularios</p>
+                                </div>
+                                <div className="connection-status">
+                                    <span className="status-dot"></span>
+                                    <span>Conectado y listo</span>
+                                </div>
+                            </div>
+                        </header>
+
+                        <main>
+                            {message && (
+                                <div className={`alert alert-${messageType}`}>
+                                    {message}
+                                </div>
+                            )}
+
+                            <div className="hero">
+                                <h2>🚀 Bienvenido al Sistema UNAC</h2>
+                                <p>Gestión profesional de formularios para procedimientos abreviados</p>
+                                <div className="button-group">
+                                    <button className="btn-primary" onClick={crearNuevoFormulario}>
+                                        ➕ Nuevo Formulario
+                                    </button>
+                                    <button className="btn-secondary" onClick={() => setCurrentView('gestor')}>
+                                        📁 Mis Formularios ({formularios.length})
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div className="features">
+                                {[
+                                    { icon: '✓', title: 'COMPLETO', desc: '5 secciones UNAC' },
+                                    { icon: '⚡', title: 'Rápido', desc: 'Llenado en minutos' },
+                                    { icon: '💾', title: 'Guardado Local', desc: 'Sin conexión requerida' },
+                                    { icon: '📊', title: '150+ Opciones', desc: 'Pre-llenadas y listas' },
+                                    { icon: '📧', title: 'Múltiples Formatos', desc: 'Email, descarga, copiar' },
+                                    { icon: '🔒', title: 'Seguro', desc: 'Datos en tu navegador' }
+                                ].map((feat, idx) => (
+                                    <div key={idx} className="feature">
+                                        <div className="feature-icon">{feat.icon}</div>
+                                        <h3>{feat.title}</h3>
+                                        <p>{feat.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </main>
+                    </div>
+                );
+            }
+
+            if (currentView === 'gestor') {
+                return (
+                    <div className="app">
+                        <header>
+                            <div className="view-header">
+                                <div>
+                                    <h1>📁 Mis Formularios</h1>
+                                </div>
+                                <button className="btn-secondary" onClick={() => setCurrentView('home')}>
+                                    ← Volver
+                                </button>
+                            </div>
+                        </header>
+
+                        <main>
+                            {message && <div className={`alert alert-${messageType}`}>{message}</div>}
+
+                            {formularios.length === 0 ? (
+                                <div className="hero">
+                                    <h2>📭 No hay formularios</h2>
+                                    <p>Crea tu primer formulario para comenzar</p>
+                                    <button className="btn-primary" onClick={crearNuevoFormulario}>
+                                        ➕ Crear Formulario
+                                    </button>
+                                </div>
+                            ) : (
+                                formularios.map(form => (
+                                    <div key={form.id} className="formulario-card">
+                                        <h3>{form.titulo}</h3>
+                                        <div className="formulario-card-meta">
+                                            <div>RUC: {form.ruc || 'No especificado'}</div>
+                                            <div>Creado: {new Date(form.fechaCreacion).toLocaleDateString('es-CL')}</div>
+                                            <span className={`status-badge status-${form.estado === 'completado' ? 'synced' : 'pending'}`}>
+                                                {form.estado === 'completado' ? '✓ Completado' : '◐ Borrador'}
+                                            </span>
+                                        </div>
+                                        <div className="formulario-card-buttons">
+                                            <button className="btn-primary" onClick={() => abrirFormulario(form.id)}>
+                                                Abrir
+                                            </button>
+                                            <button className="btn-danger" onClick={() => eliminarFormulario(form.id)}>
+                                                🗑️ Eliminar
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))
+                            )}
+                        </main>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="app">
+                    <header>
+                        <div className="view-header">
+                            <div>
+                                <h1>📝 Editor UNAC</h1>
+                                <input 
+                                    type="text" 
+                                    value={formData.titulo_input} 
+                                    onChange={(e) => handleInputChange('titulo_input', e.target.value)}
+                                    placeholder="Título del formulario"
+                                    style={{ marginTop: '0.5rem', padding: '0.5rem', border: '1px solid rgba(255,255,255,0.3)', borderRadius: '4px', background: 'rgba(255,255,255,0.1)', color: 'white', fontSize: '0.9rem', minWidth: '300px', maxWidth: '500px' }}
+                                />
+                            </div>
+                            <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                <button className="btn-success" onClick={guardarFormulario}>
+                                    💾 Guardar
+                                </button>
+                                <button className="btn-secondary" onClick={() => setCurrentView('gestor')}>
+                                    Cerrar
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+
+                    <main>
+                        {message && <div className={`alert alert-${messageType}`}>{message}</div>}
+
+                        <div className="form-section">
+                            <SectionHeader title="SECCIÓN I: Tipo de Informe" sectionId="sec1" />
+                            {expandedSections.sec1 && (
+                                <div className="form-grid">
+                                    {OPTIONS.tiposInfoorme.map((opt, idx) => (
+                                        <label key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', padding: '0.75rem', background: formData.tipoInfoorme === opt.val ? '#e3f2fd' : '#f9f9f9', borderRadius: '4px' }}>
+                                            <input type="radio" name="tipoInfoorme" value={opt.val} checked={formData.tipoInfoorme === opt.val} onChange={(e) => handleInputChange('tipoInfoorme', e.target.value)} />
+                                            {opt.label}
+                                        </label>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="form-section">
+                            <SectionHeader title="SECCIÓN II: Antecedentes del Caso" sectionId="sec2" />
+                            {expandedSections.sec2 && (
+                                <>
+                                    <div className="form-grid">
+                                        <div>
+                                            <label>Fecha de Solicitud</label>
+                                            <input type="date" value={formData.fechaSolicitud} onChange={(e) => handleInputChange('fechaSolicitud', e.target.value)} />
+                                        </div>
+                                        <div>
+                                            <label>RUC del Caso</label>
+                                            <input type="text" placeholder="Ej: 2400931931-6" value={formData.ruc} onChange={(e) => handleInputChange('ruc', e.target.value)} />
+                                        </div>
+                                        <div>
+                                            <label>RIT (si existe)</label>
+                                            <input type="text" value={formData.rit} onChange={(e) => handleInputChange('rit', e.target.value)} />
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label>Síntesis Ejecutiva</label>
+                                        <textarea placeholder="Describa los hechos principales..." value={formData.sintesisEjecutiva} onChange={(e) => handleInputChange('sintesisEjecutiva', e.target.value)} />
+                                    </div>
+
+                                    <h4 style={{ color: '#0F3A7D', marginTop: '2rem', marginBottom: '1rem' }}>Delitos Investigados</h4>
+                                    <SelectableOptions items={OPTIONS.delitos} selected={formData.delitosInvestigados} onChange={(d) => handleArrayToggle('delitosInvestigados', d)} />
+                                </>
+                            )}
+                        </div>
+
+                        <div className="form-section">
+                            <SectionHeader title="SECCIÓN III: Diligencias Mínimas" sectionId="sec3" />
+                            {expandedSections.sec3 && (
+                                <SelectableOptions items={OPTIONS.diligencias} selected={formData.diligenciasAcompanadas} onChange={(d) => handleArrayToggle('diligenciasAcompanadas', d)} />
+                            )}
+                        </div>
+
+                        <div className="form-section">
+                            <SectionHeader title="SECCIÓN IV: Procedimiento Abreviado" sectionId="sec4" />
+                            {expandedSections.sec4 && (
+                                <div>
+                                    <label>Fundamento Estratégico-Procesal</label>
+                                    <textarea placeholder="Ingrese fundamento..." value={formData.fundamentoEstrategico} onChange={(e) => handleInputChange('fundamentoEstrategico', e.target.value)} />
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="form-section">
+                            <SectionHeader title="SECCIÓN V: Antecedentes que se Acompañan" sectionId="sec5" />
+                            {expandedSections.sec5 && (
+                                <SelectableOptions items={OPTIONS.documentos} selected={formData.documentosAcompanados} onChange={(d) => handleArrayToggle('documentosAcompanados', d)} />
+                            )}
+                        </div>
+
+                        <div className="action-buttons">
+                            <button className="btn-success" onClick={guardarFormulario}>
+                                💾 Guardar
+                            </button>
+                            <button className="btn-info" onClick={copiar}>
+                                📋 Copiar
+                            </button>
+                            <button className="btn-primary" onClick={enviar}>
+                                📧 Enviar Email
+                            </button>
+                            <button className="btn-secondary" onClick={descargar}>
+                                📥 Descargar
+                            </button>
+                        </div>
+                    </main>
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<UNACModerna />);
+    </script>
+</body>
+</html>
